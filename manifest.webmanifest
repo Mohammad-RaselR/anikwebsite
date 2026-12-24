@@ -1,0 +1,17 @@
+{
+  "name": "ANIK CAP — Headwear Manufacturing",
+  "short_name": "ANIK CAP",
+  "description": "Incorporated cut-and-sew headwear manufacturing house in Middle Paikpara, Mirpur 1, Dhaka 1216, Bangladesh.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F4F2",
+  "theme_color": "#0C0C0C",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
+
