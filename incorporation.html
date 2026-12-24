@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="paper">
+<html lang="en" data-theme="obsidian">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,33 +8,35 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
+  <div class="grain-overlay" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="./index.html" class="brand" aria-label="ANIK CAP Home">
-        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="26" height="26" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M6 19C6 12.9249 10.0294 8 15 8C18.866 8 22 11.134 22 15V19H6Z" stroke="currentColor" stroke-width="1.5"/>
-          <path d="M14 8V19M9.5 10.5L14 19M18.5 10.5L14 19" stroke="currentColor" stroke-width="1.1"/>
-          <path d="M5 19H25" stroke="currentColor" stroke-width="1.5"/>
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" stroke="currentColor" stroke-width="1.35"/>
+          <path d="M7 22C7 14.82 11.75 9 17.5 9C22.19 9 26 12.81 26 17.5V22H7Z" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M16.5 9V22M11 12L16.5 22M22 12L16.5 22" stroke="currentColor" stroke-width="1.1"/>
+          <path d="M5.5 22H28" stroke="currentColor" stroke-width="1.5"/>
         </svg>
         <span class="brand-text">
           <span class="brand-name">ANIK CAP</span>
-          <span class="brand-sub">DHAKA · EST. 2018</span>
+          <span class="brand-sub">ATELIER DHAKA · EST. 2018</span>
         </span>
       </a>
 
       <nav class="primary-nav" aria-label="Primary navigation">
         <ul class="nav-list">
+          <li><a href="./index.html#lookbook" class="nav-link">Lookbook</a></li>
           <li><a href="./index.html#silhouettes" class="nav-link">Silhouettes</a></li>
           <li><a href="./index.html#materials" class="nav-link">Materials</a></li>
-          <li><a href="./index.html#process" class="nav-link">Process</a></li>
-          <li><a href="./index.html#spec-builder" class="nav-link">Spec Builder</a></li>
+          <li><a href="./index.html#process" class="nav-link">Atelier</a></li>
+          <li><a href="./index.html#spec-builder" class="nav-link">Spec Studio</a></li>
           <li><a href="./incorporation.html" class="nav-link is-current">Registry</a></li>
         </ul>
       </nav>
@@ -44,16 +46,16 @@
           type="button"
           class="theme-toggle"
           id="theme-toggle"
-          aria-label="Toggle monochrome polarity between Paper and Obsidian"
-          title="Switch Paper / Obsidian polarity">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          aria-label="Switch monochrome polarity between Obsidian and Chalk"
+          title="Switch Obsidian / Chalk mode">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.25"/>
             <path d="M8 1.5A6.5 6.5 0 0 1 8 14.5V1.5Z" fill="currentColor"/>
           </svg>
-          <span class="theme-label" id="theme-label">PAPER</span>
+          <span class="theme-label" id="theme-label">OBSIDIAN</span>
         </button>
 
-        <a href="./index.html#contact" class="btn btn-primary btn-sm">Request RFQ</a>
+        <a href="./index.html#contact" class="btn btn-primary btn-sm">Start RFQ</a>
 
         <button
           type="button"
@@ -71,11 +73,12 @@
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <nav aria-label="Mobile navigation">
         <ul class="mobile-nav-list">
-          <li><a href="./index.html#silhouettes" class="mobile-nav-link">01 / Silhouettes</a></li>
-          <li><a href="./index.html#materials" class="mobile-nav-link">02 / Materials &amp; Trims</a></li>
-          <li><a href="./index.html#process" class="mobile-nav-link">03 / Manufacturing Process</a></li>
-          <li><a href="./index.html#spec-builder" class="mobile-nav-link">04 / OEM Spec Builder</a></li>
-          <li><a href="./incorporation.html" class="mobile-nav-link">05 / Corporate Registry</a></li>
+          <li><a href="./index.html#lookbook" class="mobile-nav-link">01 / Studio Lookbook</a></li>
+          <li><a href="./index.html#silhouettes" class="mobile-nav-link">02 / Silhouette CAD</a></li>
+          <li><a href="./index.html#materials" class="mobile-nav-link">03 / Substrates &amp; Trims</a></li>
+          <li><a href="./index.html#process" class="mobile-nav-link">04 / Dhaka Atelier</a></li>
+          <li><a href="./index.html#spec-builder" class="mobile-nav-link">05 / OEM Spec Studio</a></li>
+          <li><a href="./incorporation.html" class="mobile-nav-link">06 / Corporate Registry</a></li>
           <li><a href="./index.html#contact" class="mobile-nav-link mobile-nav-cta">Request Production Quote →</a></li>
         </ul>
       </nav>
@@ -85,15 +88,15 @@
   <main id="main-content">
     <section class="dossier-page-hero">
       <div class="container">
-        <div class="eyebrow-row">
-          <span class="status-square" aria-hidden="true"></span>
+        <div class="eyebrow-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
           <span class="mono-tag">STATUTORY &amp; COMPLIANCE DOSSIER · REG. NO. C-171995/2018</span>
         </div>
         <div class="dossier-hero-split">
           <div>
-            <h1 class="hero-title">Corporate Registry &amp; Compliance.</h1>
+            <h1 class="hero-title">Corporate <em class="serif-accent">Registry.</em></h1>
             <p class="hero-lead">
-              Official corporate incorporation particulars, quality inspection protocols, and standard B2B procurement terms for <strong>ANIK CAP</strong>, incorporated in Dhaka, Bangladesh.
+              Official corporate incorporation particulars, quality inspection protocols, and B2B procurement standards for <strong>ANIK CAP</strong>, Dhaka, Bangladesh.
             </p>
           </div>
           <div class="dossier-hero-actions">
@@ -104,20 +107,20 @@
       </div>
     </section>
 
-    <section class="section section-bordered" id="incorporation">
+    <section class="section" id="incorporation">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div class="section-title-col">
             <span class="section-index">01 / CERTIFICATE OF INCORPORATION</span>
-            <h2 class="section-title">Statutory Entity Verification</h2>
+            <h2 class="section-title">Statutory Entity <em class="serif-accent">Verification.</em></h2>
           </div>
           <p class="section-desc">
             Verbatim corporate particulars recorded under the Registrar of Joint Stock Companies and Firms, Bangladesh.
           </p>
         </div>
 
-        <div class="compliance-grid">
-          <div class="certificate-abstract">
+        <div class="compliance-grid reveal">
+          <div class="certificate-abstract spotlight-card">
             <div class="cert-seal-bar">
               <span class="mono-tag">ACT XVIII OF 1994 · BANGLADESH</span>
               <span class="mono-val">ISSUE NO. 168345 · 18/12/2018</span>
@@ -130,7 +133,7 @@
             </p>
           </div>
 
-          <dl class="statutory-list">
+          <dl class="statutory-list spotlight-card">
             <div>
               <dt>REGISTERED LEGAL NAME</dt>
               <dd><strong>ANIK CAP</strong></dd>
@@ -160,30 +163,30 @@
       </div>
     </section>
 
-    <section class="section section-obsidian" id="quality">
+    <section class="section section-elevated" id="quality">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div class="section-title-col">
             <span class="section-index">02 / QUALITY &amp; EXPORT GOVERNANCE</span>
-            <h2 class="section-title">Production &amp; Inspection Standards</h2>
+            <h2 class="section-title">Production &amp; Inspection <em class="serif-accent">Standards.</em></h2>
           </div>
           <p class="section-desc">
-            Standard technical benchmarks maintained across all headwear production lots manufactured at our Mirpur 1 atelier.
+            Documented technical controls maintained across all headwear production lots manufactured at our Mirpur 1 facility.
           </p>
         </div>
 
-        <div class="qc-matrix-3">
-          <article class="qc-box">
+        <div class="qc-matrix-3 reveal">
+          <article class="qc-box spotlight-card">
             <span class="mono-tag">PROTOCOL 01 · AQL</span>
             <h3>Statistical Lot Sampling</h3>
             <p>Final pre-shipment inspections follow ANSI/ASQ Z1.4 / ISO 2859-1 at AQL 2.5 for Major defects and AQL 4.0 for Minor defects across all packed cartons.</p>
           </article>
-          <article class="qc-box">
+          <article class="qc-box spotlight-card">
             <span class="mono-tag">PROTOCOL 02 · SAFETY</span>
-            <h3>Ferrous Needle &amp; Pin Control</h3>
+            <h3>Ferrous Needle Control</h3>
             <p>Strict broken-needle log policy at sewing workstations combined with 100% conveyor ferrous detection prior to inner polybag sealing.</p>
           </article>
-          <article class="qc-box">
+          <article class="qc-box spotlight-card">
             <span class="mono-tag">PROTOCOL 03 · TRACEABILITY</span>
             <h3>Dye-Lot &amp; Carton Manifest</h3>
             <p>Each export master carton carries style code, colorway lot, size breakdown, net/gross mass, and batch inspection sign-off.</p>
@@ -192,10 +195,10 @@
       </div>
     </section>
 
-    <section class="section section-bordered" id="terms">
+    <section class="section" id="terms">
       <div class="container">
-        <div class="policy-two-col">
-          <article class="policy-block">
+        <div class="policy-two-col reveal">
+          <article class="policy-block spotlight-card">
             <span class="section-index">03 / B2B SAMPLING &amp; OEM TERMS</span>
             <h2>Procurement &amp; IP Protection</h2>
             <ul class="policy-list">
@@ -206,12 +209,12 @@
             </ul>
           </article>
 
-          <article class="policy-block" id="privacy">
+          <article class="policy-block spotlight-card" id="privacy">
             <span class="section-index">04 / INQUIRY DATA &amp; PRIVACY</span>
             <h2>Digital Inquiry Handling</h2>
             <ul class="policy-list">
               <li><strong>Zero Third-Party Tracking:</strong> This website operates without advertising trackers, behavioral cookies, or third-party analytics beacons.</li>
-              <li><strong>Local Browser Storage:</strong> Only your selected monochrome polarity preference (`Paper` or `Obsidian`) is saved locally in your browser's `localStorage`.</li>
+              <li><strong>Local Browser Storage:</strong> Only your selected monochrome polarity preference (`Obsidian` or `Chalk`) is saved locally in your browser's `localStorage`.</li>
               <li><strong>RFQ Dispatch Confidentiality:</strong> Production briefs generated via our RFQ builder stay in your browser until you explicitly copy, download, or send them via your email client.</li>
               <li><strong>Registered Correspondence:</strong> Physical corporate correspondence may be addressed to ANIK CAP, 173/1 Middle Paikpara, Mirpur 1, Dhaka 1216, Bangladesh.</li>
             </ul>
@@ -227,17 +230,17 @@
         <div class="footer-brand-col">
           <div class="footer-logo">ANIK CAP</div>
           <p class="footer-about">
-            Limited-liability headwear manufacturing house incorporated under the Companies Act (Act XVIII) of 1994. Registration No. C-171995/2018.
+            Limited-liability headwear atelier incorporated under the Companies Act (Act XVIII) of 1994. Registration No. C-171995/2018.
           </p>
         </div>
 
         <div class="footer-col">
           <span class="footer-heading">ATELIER</span>
           <ul class="footer-links">
-            <li><a href="./index.html#silhouettes">Silhouette Architecture</a></li>
-            <li><a href="./index.html#materials">Textile &amp; Trim Library</a></li>
-            <li><a href="./index.html#process">Production Workflow</a></li>
-            <li><a href="./index.html#spec-builder">OEM Spec Builder</a></li>
+            <li><a href="./index.html#lookbook">Studio Lookbook</a></li>
+            <li><a href="./index.html#silhouettes">Silhouette CAD</a></li>
+            <li><a href="./index.html#materials">Substrates &amp; Trims</a></li>
+            <li><a href="./index.html#spec-builder">OEM Spec Studio</a></li>
           </ul>
         </div>
 
@@ -268,7 +271,8 @@
     </div>
   </footer>
 
+  <div class="toast" id="app-toast" role="status" aria-live="polite" hidden></div>
+
   <script src="./js/main.js" defer></script>
 </body>
 </html>
-

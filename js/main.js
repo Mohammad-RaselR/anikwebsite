@@ -1,8 +1,8 @@
 'use strict';
 
 /**
- * ANIK CAP — Interactive Atelier & OEM Specification Application
- * Zero external dependencies · Pure Vanilla ES6+
+ * ANIK CAP — Atmospheric Monochrome Studio & OEM Configurator
+ * Zero external dependencies · Vanilla ES6+
  */
 
 const CONFIG = Object.freeze({
@@ -10,165 +10,110 @@ const CONFIG = Object.freeze({
   registrationNo: 'C-171995/2018',
   address: '173/1 Middle Paikpara, Mirpur 1, Dhaka 1216, Bangladesh',
   contactEmail: 'inquiries@anikcap.com',
-  themeStorageKey: 'anikcap-monochrome-polarity'
+  themeStorageKey: 'anikcap-polarity-v2'
 });
 
 /* ==========================================================================
-   Data: Hero CAD Drawings (viewBox 0 0 640 420)
+   Data: Hero Stage Blueprint Overlays (viewBox 0 0 640 480)
    ========================================================================== */
 
-const HERO_CAD_MODES = {
-  elevation: {
-    title: '6-PANEL STRUCTURED CROWN — ELEVATION',
-    svg: `
-      <g stroke="currentColor" fill="none">
-        <!-- Baseline & Vertical Axis -->
-        <line x1="76" y1="318" x2="564" y2="318" stroke-opacity="0.35" stroke-dasharray="5 4" stroke-width="1"/>
-        <line x1="324" y1="68" x2="324" y2="335" stroke-opacity="0.22" stroke-dasharray="3 4" stroke-width="1"/>
-
-        <!-- Crown Outer Contour -->
-        <path d="M180 284 C182 178, 232 104, 324 104 C416 104, 462 174, 470 284" stroke-width="2.2"/>
-        <!-- Gore Seam Lines -->
-        <path d="M324 104 C312 162, 308 220, 308 284" stroke-width="1.3"/>
-        <path d="M324 104 C368 156, 392 218, 398 284" stroke-width="1.3"/>
-        <!-- Fused Buckram Internal Line -->
-        <path d="M188 278 C194 190, 238 124, 314 118" stroke-width="1" stroke-dasharray="4 3" stroke-opacity="0.7"/>
-        <!-- Crown Base / Sweatband Edge -->
-        <path d="M180 284 C272 279, 376 279, 470 284" stroke-width="1.8"/>
-        <!-- Visor Outer Profile (Curved 70mm) -->
-        <path d="M180 284 C142 290, 102 304, 88 314 C126 322, 198 316, 286 296" stroke-width="2.2"/>
-        <!-- Visor Concentric Stitch Lines -->
-        <path d="M114 307 C154 305, 208 299, 278 286" stroke-width="0.85" stroke-dasharray="3 2" stroke-opacity="0.75"/>
-        <path d="M128 302 C164 299, 214 294, 272 283" stroke-width="0.85" stroke-dasharray="3 2" stroke-opacity="0.55"/>
-        <!-- Rear Strap Cutout & Brass Buckle -->
-        <path d="M402 282 C406 254, 434 246, 466 258" stroke-width="1.2"/>
-        <rect x="444" y="258" width="18" height="12" stroke-width="1.4"/>
-        <!-- Crown Button & Eyelets -->
-        <rect x="313" y="96" width="22" height="8" rx="3" fill="currentColor" stroke="none"/>
-        <circle cx="262" cy="176" r="5" stroke-width="1.4"/>
-        <circle cx="388" cy="176" r="5" stroke-width="1.4"/>
-        <circle cx="432" cy="198" r="4.5" stroke-width="1.3"/>
-
-        <!-- Dimension Lines -->
-        <line x1="180" y1="354" x2="470" y2="354" stroke-width="1" stroke-opacity="0.75"/>
-        <line x1="180" y1="346" x2="180" y2="362" stroke-width="1" stroke-opacity="0.75"/>
-        <line x1="470" y1="346" x2="470" y2="362" stroke-width="1" stroke-opacity="0.75"/>
-
-        <line x1="514" y1="104" x2="514" y2="284" stroke-width="1" stroke-opacity="0.75"/>
-        <line x1="506" y1="104" x2="522" y2="104" stroke-width="1" stroke-opacity="0.75"/>
-        <line x1="506" y1="284" x2="522" y2="284" stroke-width="1" stroke-opacity="0.75"/>
-
-        <line x1="88" y1="354" x2="180" y2="354" stroke-width="1" stroke-opacity="0.75"/>
-        <line x1="88" y1="346" x2="88" y2="362" stroke-width="1" stroke-opacity="0.75"/>
-      </g>
-      <g fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="0.06em">
-        <text x="325" y="374" text-anchor="middle">CROWN BASE · 174 MM</text>
-        <text x="134" y="374" text-anchor="middle">VISOR · 70 MM</text>
-        <text x="526" y="198">115 MM</text>
-        <text x="526" y="212" opacity="0.65">HEIGHT</text>
-        <text x="88" y="64" opacity="0.75">BUCKRAM FUSED FRONT GORES (82° PITCH)</text>
-        <line x1="214" y1="74" x2="244" y2="132" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>
-      </g>
-    `
+const STAGE_MODES = {
+  photo: {
+    title: 'STUDIO EDITION — 6-PANEL PRO',
+    svg: ''
   },
-  pattern: {
-    title: 'FLAT PATTERN DIE LAYOUT — 6-GORE + VISOR',
+  overlay: {
+    title: 'CAD OVERLAY — CROWN & VISOR GEOMETRY',
     svg: `
+      <rect width="640" height="480" fill="url(#draft-grid-lg)"/>
       <g stroke="currentColor" fill="none">
-        <!-- Gore Panels A, B, C (Cut + 6mm Seam Allowance) -->
-        <g transform="translate(52, 56)">
-          <path d="M46 12 C74 62, 86 128, 88 214 L4 214 C6 128, 18 62, 46 12 Z" stroke-width="1.8"/>
-          <path d="M46 22 C68 68, 78 130, 80 206 L12 206 C14 130, 24 68, 46 22 Z" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.7"/>
-          <line x1="46" y1="74" x2="46" y2="168" stroke-width="1" opacity="0.75"/>
-          <polyline points="42,82 46,74 50,82" stroke-width="1"/>
-        </g>
-
-        <g transform="translate(154, 56)">
-          <path d="M46 12 C74 62, 86 128, 88 214 L4 214 C6 128, 18 62, 46 12 Z" stroke-width="1.8"/>
-          <path d="M46 22 C68 68, 78 130, 80 206 L12 206 C14 130, 24 68, 46 22 Z" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.7"/>
-          <circle cx="46" cy="112" r="4" stroke-width="1.2"/>
-        </g>
-
-        <!-- Visor Crescent Die-Cut -->
-        <g transform="translate(288, 66)">
-          <path d="M18 144 C40 36, 232 36, 254 144 C194 114, 78 114, 18 144 Z" stroke-width="2"/>
-          <path d="M32 132 C54 52, 218 52, 240 132" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.75"/>
-          <line x1="136" y1="54" x2="136" y2="120" stroke-width="0.9" stroke-dasharray="2 3" opacity="0.6"/>
-        </g>
-
-        <!-- Sweatband Strip 580 x 45mm -->
-        <g transform="translate(288, 258)">
-          <rect x="18" y="0" width="236" height="36" stroke-width="1.6"/>
-          <line x1="18" y1="10" x2="254" y2="10" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.7"/>
-          <line x1="18" y1="26" x2="254" y2="26" stroke-width="0.8" stroke-dasharray="3 2" opacity="0.7"/>
-        </g>
-
-        <!-- Seam Tape Strip 14mm -->
-        <g transform="translate(52, 294)">
-          <rect x="4" y="0" width="186" height="18" stroke-width="1.3"/>
-          <line x1="4" y1="9" x2="190" y2="9" stroke-width="0.75" stroke-dasharray="4 3" opacity="0.65"/>
-        </g>
+        <line x1="76" y1="364" x2="564" y2="364" stroke-opacity="0.45" stroke-dasharray="5 4" stroke-width="1"/>
+        <line x1="344" y1="74" x2="344" y2="386" stroke-opacity="0.32" stroke-dasharray="3 4" stroke-width="1"/>
+        <path d="M196 296 C204 176, 260 112, 366 112 C458 112, 504 186, 514 294" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <path d="M196 296 C152 308, 114 330, 102 342 C142 356, 224 348, 306 318" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <circle cx="384" cy="108" r="10" stroke-width="1.4"/>
+        <circle cx="358" cy="158" r="8" stroke-width="1.2"/>
+        <line x1="102" y1="398" x2="514" y2="398" stroke-width="1" stroke-opacity="0.8"/>
+        <line x1="102" y1="390" x2="102" y2="406" stroke-width="1"/>
+        <line x1="514" y1="390" x2="514" y2="406" stroke-width="1"/>
       </g>
-      <g fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="0.06em">
-        <text x="98" y="48" text-anchor="middle">PANEL A/B (×2)</text>
-        <text x="200" y="48" text-anchor="middle">SIDE GORE (×4)</text>
-        <text x="98" y="196" text-anchor="middle" opacity="0.7">WARP ↑</text>
-        <text x="424" y="54" text-anchor="middle">VISOR CORE DIE · 2.2MM HDPE</text>
-        <text x="424" y="248" text-anchor="middle">SWEATBAND STRIP · 580 × 45 MM</text>
-        <text x="148" y="330" text-anchor="middle">HERRINGBONE SEAM TAPE · 14 MM</text>
-        <text x="56" y="368" opacity="0.75">DASHED OFFSET = 6.0 MM SEAM ALLOWANCE</text>
+      <g fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="0.06em">
+        <text x="308" y="420" text-anchor="middle">PROFILE SPAN · 244 MM  |  CROWN HEIGHT · 115 MM  |  6-GORE LAMINATION</text>
       </g>
     `
   },
   section: {
     title: 'LAMINATION STACK — 5-LAYER CROSS SECTION',
     svg: `
-      <g stroke="currentColor" fill="none">
-        <!-- 5 Exploded Horizontal Material Layers -->
-        <g transform="translate(76, 62)">
-          <!-- Layer 1: Shell -->
-          <rect x="0" y="0" width="260" height="24" stroke-width="2" fill="currentColor" fill-opacity="0.08"/>
-          <line x1="260" y1="12" x2="314" y2="12" stroke-width="1" opacity="0.7"/>
+      <rect width="640" height="480" fill="url(#draft-grid-lg)"/>
+      <g stroke="currentColor" fill="none" transform="translate(68, 84)">
+        <rect x="0" y="0" width="248" height="26" stroke-width="2" fill="currentColor" fill-opacity="0.1"/>
+        <line x1="248" y1="13" x2="296" y2="13" stroke-width="1" opacity="0.7"/>
 
-          <!-- Layer 2: Hard Buckram -->
-          <rect x="0" y="46" width="260" height="20" stroke-width="1.6" stroke-dasharray="6 3"/>
-          <line x1="260" y1="56" x2="314" y2="56" stroke-width="1" opacity="0.7"/>
+        <rect x="0" y="54" width="248" height="22" stroke-width="1.6" stroke-dasharray="6 3"/>
+        <line x1="248" y1="65" x2="296" y2="65" stroke-width="1" opacity="0.7"/>
 
-          <!-- Layer 3: Seam Tape -->
-          <rect x="0" y="90" width="260" height="16" stroke-width="1.4"/>
-          <line x1="260" y1="98" x2="314" y2="98" stroke-width="1" opacity="0.7"/>
+        <rect x="0" y="106" width="248" height="18" stroke-width="1.4"/>
+        <line x1="248" y1="115" x2="296" y2="115" stroke-width="1" opacity="0.7"/>
 
-          <!-- Layer 4: Sweatband -->
-          <rect x="0" y="132" width="260" height="28" stroke-width="1.8" fill="currentColor" fill-opacity="0.04"/>
-          <line x1="260" y1="146" x2="314" y2="146" stroke-width="1" opacity="0.7"/>
+        <rect x="0" y="156" width="248" height="28" stroke-width="1.8" fill="currentColor" fill-opacity="0.06"/>
+        <line x1="248" y1="170" x2="296" y2="170" stroke-width="1" opacity="0.7"/>
 
-          <!-- Layer 5: HDPE Visor Core -->
-          <rect x="0" y="186" width="260" height="32" stroke-width="2.2" fill="currentColor" fill-opacity="0.14"/>
-          <line x1="260" y1="202" x2="314" y2="202" stroke-width="1" opacity="0.7"/>
-
-          <!-- Vertical Alignment Axis -->
-          <line x1="130" y1="-16" x2="130" y2="236" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.55"/>
-        </g>
+        <rect x="0" y="214" width="248" height="34" stroke-width="2.2" fill="currentColor" fill-opacity="0.16"/>
+        <line x1="248" y1="231" x2="296" y2="231" stroke-width="1" opacity="0.7"/>
       </g>
-      <g fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="10.5" letter-spacing="0.05em">
-        <text x="400" y="72" font-weight="600">01 / OUTER SHELL</text>
-        <text x="400" y="87" opacity="0.7">310 GSM Brushed Cotton Twill</text>
+      <g fill="currentColor" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="0.05em">
+        <text x="380" y="96" font-weight="600">01 / OUTER SHELL</text>
+        <text x="380" y="112" opacity="0.72">310 GSM Brushed Cotton Twill</text>
 
-        <text x="400" y="116" font-weight="600">02 / CROWN BUCKRAM</text>
-        <text x="400" y="131" opacity="0.7">210 GSM Thermal-Fused @ 165°C</text>
+        <text x="380" y="148" font-weight="600">02 / FRONT BUCKRAM</text>
+        <text x="380" y="164" opacity="0.72">210 GSM Thermal-Fused @ 165°C</text>
 
-        <text x="400" y="158" font-weight="600">03 / INTERIOR SEAM TAPE</text>
-        <text x="400" y="173" opacity="0.7">14 mm Printed Cotton Herringbone</text>
+        <text x="380" y="198" font-weight="600">03 / INTERIOR SEAM TAPE</text>
+        <text x="380" y="214" opacity="0.72">14 mm Printed Herringbone</text>
 
-        <text x="400" y="202" font-weight="600">04 / SWEATBAND ASSEMBLY</text>
-        <text x="400" y="217" opacity="0.7">45 mm 4-Row Stitched Twill Band</text>
+        <text x="380" y="252" font-weight="600">04 / SWEATBAND ASSEMBLY</text>
+        <text x="380" y="268" opacity="0.72">45 mm 4-Row Stitched Twill</text>
 
-        <text x="400" y="258" font-weight="600">05 / VISOR CORE</text>
-        <text x="400" y="273" opacity="0.7">2.2 mm Memory-Flex Recycled HDPE</text>
-
-        <text x="76" y="346" opacity="0.75">VERTICAL FUSING &amp; STITCH STACK TOLERANCE: ±0.4 MM</text>
+        <text x="380" y="312" font-weight="600">05 / VISOR CORE</text>
+        <text x="380" y="328" opacity="0.72">2.2 mm Memory-Flex HDPE</text>
       </g>
     `
+  }
+};
+
+/* ==========================================================================
+   Data: Monochrome Tonal Dye Finishes (Section 01)
+   ========================================================================== */
+
+const TONAL_FINISHES = {
+  obsidian: {
+    code: 'TONE 01 · OBSIDIAN PITCH',
+    name: 'Obsidian Matte Pitch',
+    spec: 'REACTIVE VAT DYE',
+    desc: 'Deep carbon-black reactive dye calibrated under D65 illumination with low-sheen enzyme finish and matched black oxide eyelets.',
+    filter: 'grayscale(100%) contrast(1.06) brightness(1)'
+  },
+  graphite: {
+    code: 'TONE 02 · SMOKED GRAPHITE',
+    name: 'Smoked Graphite Slate',
+    spec: 'SULFUR / BIO-ENZYME',
+    desc: 'Mid-charcoal architectural slate tone lifted with gentle enzyme washing to highlight diagonal twill ridges and seam piping.',
+    filter: 'grayscale(100%) contrast(0.95) brightness(1.38)'
+  },
+  ash: {
+    code: 'TONE 03 · MINERAL ASH',
+    name: 'Mineral Washed Ash',
+    spec: 'PIGMENT STONE WASH',
+    desc: 'Tonal silver-ash wash yielding understated high-low seam contrast across crown gores and multi-row brim stitching.',
+    filter: 'grayscale(100%) contrast(0.84) brightness(1.75)'
+  },
+  chalk: {
+    code: 'TONE 04 · RAW CHALK',
+    name: 'Unbleached Chalk Ivory',
+    spec: 'NATURAL GREIGE / BLEACHED',
+    desc: 'High-value architectural monochrome chalk finish showcasing crisp shadow lines and stark tonal contrast stitching.',
+    filter: 'grayscale(100%) invert(0.86) contrast(1.12) brightness(1.06)'
   }
 };
 
@@ -202,48 +147,12 @@ const SILHOUETTES = {
       </g>
     `,
     hotspots: [
-      {
-        id: 'crown', num: '01', x: 39, y: 40,
-        title: 'Crown & Front Buckram',
-        material: '210 GSM Hard Buckram',
-        tolerance: '±1.5mm · 11 SPI',
-        detail: 'Thermal-bonded hard woven buckram laminated across both front gores at 165°C, holding an 82° front angle without creasing.'
-      },
-      {
-        id: 'visor', num: '02', x: 24, y: 74,
-        title: 'Pre-Curved Visor Core',
-        material: '2.2mm Recycled HDPE',
-        tolerance: '70mm Length · 6-Row Stitch',
-        detail: 'Memory-flex extruded polyethylene core encased in shell fabric with 6 concentric lockstitch rows at 4.5mm spacing.'
-      },
-      {
-        id: 'sweatband', num: '03', x: 48, y: 67,
-        title: 'Interior Twill Sweatband',
-        material: '45mm Cotton / Poly Blend',
-        tolerance: '4-Row Stabilized · 11 SPI',
-        detail: 'Four-row stitched moisture-absorbent interior band backed with concealed elastic stability tape for consistent 58cm sizing.'
-      },
-      {
-        id: 'seams', num: '04', x: 52, y: 44,
-        title: 'Seam Taping & Joining',
-        material: '14mm Herringbone Tape',
-        tolerance: '6.0mm Seam Allowance',
-        detail: 'Dual-needle chain-stitched gore seams covered internally with custom printed or plain herringbone cotton seam tape.'
-      },
-      {
-        id: 'eyelets', num: '05', x: 63, y: 41,
-        title: 'Button & Stitched Eyelets',
-        material: '40/2 Spun Poly · 15mm Cap',
-        tolerance: '6 Ventilation Eyelets',
-        detail: 'Dense satin-stitched eyelets on every gore paired with a rustproof aluminum top button wrapped in matching shell textile.'
-      },
-      {
-        id: 'closure', num: '06', x: 74, y: 63,
-        title: 'Matte Slide Closure',
-        material: 'Zinc / Brass Tri-Glide',
-        tolerance: '48h Salt-Spray Tested',
-        detail: 'Keyhole rear arch paired with a 16mm self-fabric strap, matte electrophoretic buckle, and concealed tuck tunnel.'
-      }
+      { id: 'crown', num: '01', x: 39, y: 40, title: 'Crown & Front Buckram', material: '210 GSM Hard Buckram', tolerance: '±1.5mm · 11 SPI', detail: 'Thermal-bonded hard woven buckram laminated across both front gores at 165°C, holding an 82° front angle without creasing.' },
+      { id: 'visor', num: '02', x: 24, y: 74, title: 'Pre-Curved Visor Core', material: '2.2mm Recycled HDPE', tolerance: '70mm Length · 6-Row Stitch', detail: 'Memory-flex extruded polyethylene core encased in shell fabric with 6 concentric lockstitch rows at 4.5mm spacing.' },
+      { id: 'sweatband', num: '03', x: 48, y: 67, title: 'Interior Twill Sweatband', material: '45mm Cotton / Poly Blend', tolerance: '4-Row Stabilized · 11 SPI', detail: 'Four-row stitched moisture-absorbent interior band backed with concealed elastic stability tape for consistent 58cm sizing.' },
+      { id: 'seams', num: '04', x: 52, y: 44, title: 'Seam Taping & Joining', material: '14mm Herringbone Tape', tolerance: '6.0mm Seam Allowance', detail: 'Dual-needle chain-stitched gore seams covered internally with custom printed or plain herringbone cotton seam tape.' },
+      { id: 'eyelets', num: '05', x: 63, y: 41, title: 'Button & Stitched Eyelets', material: '40/2 Spun Poly · 15mm Cap', tolerance: '6 Ventilation Eyelets', detail: 'Dense satin-stitched eyelets on every gore paired with a rustproof aluminum top button wrapped in matching shell textile.' },
+      { id: 'closure', num: '06', x: 74, y: 63, title: 'Matte Slide Closure', material: 'Zinc / Brass Tri-Glide', tolerance: '48h Salt-Spray Tested', detail: 'Keyhole rear arch paired with a 16mm self-fabric strap, matte electrophoretic buckle, and concealed tuck tunnel.' }
     ]
   },
   'five-panel-camp': {
@@ -256,66 +165,25 @@ const SILHOUETTES = {
     svg: `
       <g stroke="currentColor" fill="none">
         <line x1="60" y1="292" x2="540" y2="292" stroke-opacity="0.22" stroke-dasharray="4 4"/>
-        <!-- Boxy low profile crown -->
         <path d="M174 260 L182 142 C186 112, 232 104, 316 104 C402 104, 444 128, 452 260" stroke-width="2.4"/>
-        <!-- Horizontal camp panel seams -->
         <path d="M180 156 C248 148, 344 150, 444 160" stroke-width="1.4"/>
         <path d="M276 151 L276 260" stroke-width="1.4"/>
         <path d="M174 260 L452 260" stroke-width="1.9"/>
-        <!-- Flat Visor -->
         <path d="M174 260 L78 268 C74 272, 78 279, 88 280 L238 266" stroke-width="2.4"/>
         <line x1="94" y1="272" x2="210" y2="262" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.75"/>
-        <!-- Side metal grommets -->
         <circle cx="344" cy="204" r="6" stroke-width="1.6"/>
         <circle cx="386" cy="204" r="6" stroke-width="1.6"/>
-        <!-- Nylon webbing strap & pinch clip -->
         <rect x="412" y="232" width="44" height="16" stroke-width="1.6"/>
         <line x1="428" y1="232" x2="428" y2="248" stroke-width="1.4"/>
       </g>
     `,
     hotspots: [
-      {
-        id: 'crown', num: '01', x: 35, y: 50,
-        title: 'Flat Horizontal Front Panel',
-        material: 'Unlined Canvas / Ripstop',
-        tolerance: '98mm Low Profile',
-        detail: 'Single continuous front panel eliminates center vertical seam distortion, allowing clean placement of rectangular woven patches.'
-      },
-      {
-        id: 'visor', num: '02', x: 22, y: 71,
-        title: 'Zero-Camber Flat Visor',
-        material: '2.2mm Flat HDPE Board',
-        tolerance: '68mm · 0° Camber',
-        detail: 'Precision die-cut flat visor finished with reinforced multi-row perimeter stitching and clean underside contrast option.'
-      },
-      {
-        id: 'sweatband', num: '03', x: 46, y: 68,
-        title: 'Soft Cotton Twill Band',
-        material: '40mm Unbleached Twill',
-        tolerance: '±1.5mm · Double Lockstitch',
-        detail: 'Flexible 40mm interior sweatband matched to lightweight camp crown tension so the cap packs flat without creasing.'
-      },
-      {
-        id: 'seams', num: '04', x: 46, y: 41,
-        title: 'Top-Stitched Box Seams',
-        material: '14mm Bound Seam Tape',
-        tolerance: 'Double-Needle 6mm',
-        detail: 'Crown deck and side walls joined via double-needle lap seams with internal herringbone binding tape.'
-      },
-      {
-        id: 'eyelets', num: '05', x: 61, y: 54,
-        title: 'Matte Brass Side Grommets',
-        material: '8mm Blackened Brass',
-        tolerance: 'Twin Port & Starboard',
-        detail: 'Rustproof matte black or antique brass two-piece side grommets backed with canvas reinforcement washers.'
-      },
-      {
-        id: 'closure', num: '06', x: 72, y: 63,
-        title: 'Webbing Strap & Pinch Clip',
-        material: '20mm Nylon + Acetal POM',
-        tolerance: '45 kgf Pull Tested',
-        detail: 'Heavy-weave matte nylon webbing coupled with a low-profile quick-release acetal pinch buckle.'
-      }
+      { id: 'crown', num: '01', x: 35, y: 50, title: 'Flat Horizontal Front Panel', material: 'Unlined Canvas / Ripstop', tolerance: '98mm Low Profile', detail: 'Single continuous front panel eliminates center vertical seam distortion, allowing clean placement of rectangular woven patches.' },
+      { id: 'visor', num: '02', x: 22, y: 71, title: 'Zero-Camber Flat Visor', material: '2.2mm Flat HDPE Board', tolerance: '68mm · 0° Camber', detail: 'Precision die-cut flat visor finished with reinforced multi-row perimeter stitching and clean underside contrast option.' },
+      { id: 'sweatband', num: '03', x: 46, y: 68, title: 'Soft Cotton Twill Band', material: '40mm Unbleached Twill', tolerance: '±1.5mm · Double Lockstitch', detail: 'Flexible 40mm interior sweatband matched to lightweight camp crown tension so the cap packs flat without creasing.' },
+      { id: 'seams', num: '04', x: 46, y: 41, title: 'Top-Stitched Box Seams', material: '14mm Bound Seam Tape', tolerance: 'Double-Needle 6mm', detail: 'Crown deck and side walls joined via double-needle lap seams with internal herringbone binding tape.' },
+      { id: 'eyelets', num: '05', x: 61, y: 54, title: 'Matte Brass Side Grommets', material: '8mm Blackened Brass', tolerance: 'Twin Port & Starboard', detail: 'Rustproof matte black or antique brass two-piece side grommets backed with canvas reinforcement washers.' },
+      { id: 'closure', num: '06', x: 72, y: 63, title: 'Webbing Strap & Pinch Clip', material: '20mm Nylon + Acetal POM', tolerance: '45 kgf Pull Tested', detail: 'Heavy-weave matte nylon webbing coupled with a low-profile quick-release acetal pinch buckle.' }
     ]
   },
   'unstructured-low': {
@@ -328,15 +196,12 @@ const SILHOUETTES = {
     svg: `
       <g stroke="currentColor" fill="none">
         <line x1="60" y1="292" x2="540" y2="292" stroke-opacity="0.22" stroke-dasharray="4 4"/>
-        <!-- Relaxed sloped crown -->
         <path d="M170 258 C182 172, 232 104, 316 102 C398 100, 444 166, 452 258" stroke-width="2.2"/>
         <path d="M316 102 C298 156, 294 208, 294 258" stroke-width="1.3"/>
         <path d="M316 102 C360 150, 382 204, 388 258" stroke-width="1.3"/>
         <path d="M170 258 C264 253, 364 253, 452 258" stroke-width="1.8"/>
-        <!-- Pre-curved Dad Brim -->
         <path d="M170 258 C132 266, 94 282, 82 294 C118 302, 188 294, 272 270" stroke-width="2.2"/>
         <path d="M104 286 C146 282, 198 274, 264 262" stroke-width="0.85" stroke-dasharray="3 2" opacity="0.7"/>
-        <!-- Soft strap tail & metal buckle -->
         <path d="M396 256 C400 232, 426 226, 450 234" stroke-width="1.2"/>
         <rect x="430" y="236" width="16" height="10" stroke-width="1.3"/>
         <rect x="306" y="95" width="20" height="7" rx="3" fill="currentColor" stroke="none"/>
@@ -345,48 +210,12 @@ const SILHOUETTES = {
       </g>
     `,
     hotspots: [
-      {
-        id: 'crown', num: '01', x: 40, y: 44,
-        title: 'Soft Unlined Crown',
-        material: '275 GSM Bio-Chino Twill',
-        tolerance: '104mm Relaxed Height',
-        detail: 'Constructed without stiff interlining so the front panels conform naturally to head shape and pack flat in luggage.'
-      },
-      {
-        id: 'visor', num: '02', x: 24, y: 76,
-        title: 'Pre-Curved Memory Brim',
-        material: '2.0mm Flexible PE Core',
-        tolerance: '4-Row Classic Stitch',
-        detail: 'Slightly thinner 2.0mm polyethylene core delivers a broken-in natural curve right out of the master carton.'
-      },
-      {
-        id: 'sweatband', num: '03', x: 48, y: 67,
-        title: 'Self-Fabric Chino Band',
-        material: '275 GSM Self-Twill',
-        tolerance: 'Bio-Enzyme Pre-Washed',
-        detail: 'Color-matched self-fabric sweatband undergoes garment bio-washing alongside the shell for zero tonal mismatch.'
-      },
-      {
-        id: 'seams', num: '04', x: 52, y: 47,
-        title: 'Garment-Washed Seams',
-        material: '40/2 Core-Spun Poly',
-        tolerance: 'Pucker-Controlled 10 SPI',
-        detail: 'Tension-calibrated chain stitching resists seam puckering after stone or enzyme washing cycles.'
-      },
-      {
-        id: 'eyelets', num: '05', x: 63, y: 44,
-        title: 'Tonal Embroidered Eyelets',
-        material: 'Matched Poly Thread',
-        tolerance: '6 Low-Profile Vents',
-        detail: 'Clean low-profile sewn eyelets matched seamlessly to the washed twill dye lot.'
-      },
-      {
-        id: 'closure', num: '06', x: 73, y: 64,
-        title: 'Antique Metal Buckle + Tuck',
-        material: '16mm Brushed Brass',
-        tolerance: 'Concealed Strap Tunnel',
-        detail: 'Self-fabric strap threads through a low-profile tri-glide buckle and stores cleanly inside a stitched back tunnel.'
-      }
+      { id: 'crown', num: '01', x: 40, y: 44, title: 'Soft Unlined Crown', material: '275 GSM Bio-Chino Twill', tolerance: '104mm Relaxed Height', detail: 'Constructed without stiff interlining so the front panels conform naturally to head shape and pack flat in luggage.' },
+      { id: 'visor', num: '02', x: 24, y: 76, title: 'Pre-Curved Memory Brim', material: '2.0mm Flexible PE Core', tolerance: '4-Row Classic Stitch', detail: 'Slightly thinner 2.0mm polyethylene core delivers a broken-in natural curve right out of the master carton.' },
+      { id: 'sweatband', num: '03', x: 48, y: 67, title: 'Self-Fabric Chino Band', material: '275 GSM Self-Twill', tolerance: 'Bio-Enzyme Pre-Washed', detail: 'Color-matched self-fabric sweatband undergoes garment bio-washing alongside the shell for zero tonal mismatch.' },
+      { id: 'seams', num: '04', x: 52, y: 47, title: 'Garment-Washed Seams', material: '40/2 Core-Spun Poly', tolerance: 'Pucker-Controlled 10 SPI', detail: 'Tension-calibrated chain stitching resists seam puckering after stone or enzyme washing cycles.' },
+      { id: 'eyelets', num: '05', x: 63, y: 44, title: 'Tonal Embroidered Eyelets', material: 'Matched Poly Thread', tolerance: '6 Low-Profile Vents', detail: 'Clean low-profile sewn eyelets matched seamlessly to the washed twill dye lot.' },
+      { id: 'closure', num: '06', x: 73, y: 64, title: 'Antique Metal Buckle + Tuck', material: '16mm Brushed Brass', tolerance: 'Concealed Strap Tunnel', detail: 'Self-fabric strap threads through a low-profile tri-glide buckle and stores cleanly inside a stitched back tunnel.' }
     ]
   },
   'technical-runner': {
@@ -399,70 +228,29 @@ const SILHOUETTES = {
     svg: `
       <g stroke="currentColor" fill="none">
         <line x1="60" y1="292" x2="540" y2="292" stroke-opacity="0.22" stroke-dasharray="4 4"/>
-        <!-- Aerodynamic runner crown -->
         <path d="M172 258 C186 164, 240 108, 326 108 C406 108, 444 166, 452 258" stroke-width="2.2"/>
-        <!-- Technical panel cut lines -->
         <path d="M294 110 C280 162, 276 210, 276 258" stroke-width="1.3"/>
         <path d="M358 112 C384 156, 398 206, 404 258" stroke-width="1.3"/>
         <path d="M172 258 L452 258" stroke-width="1.8"/>
-        <!-- Sleek athletic visor -->
         <path d="M172 258 C134 264, 96 276, 82 285 C118 292, 184 286, 266 266" stroke-width="2.2"/>
         <path d="M104 278 C144 274, 192 269, 256 260" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.75"/>
-        <!-- Laser perf dot matrix -->
         <g fill="currentColor" stroke="none" opacity="0.75">
           <circle cx="316" cy="176" r="2"/><circle cx="332" cy="176" r="2"/><circle cx="348" cy="176" r="2"/>
           <circle cx="312" cy="192" r="2"/><circle cx="328" cy="192" r="2"/><circle cx="344" cy="192" r="2"/><circle cx="360" cy="192" r="2"/>
           <circle cx="314" cy="208" r="2"/><circle cx="330" cy="208" r="2"/><circle cx="346" cy="208" r="2"/><circle cx="362" cy="208" r="2"/>
           <circle cx="320" cy="224" r="2"/><circle cx="336" cy="224" r="2"/><circle cx="352" cy="224" r="2"/>
         </g>
-        <!-- Toggle / webbing rear closure -->
         <rect x="412" y="236" width="42" height="12" stroke-width="1.4"/>
         <circle cx="448" cy="242" r="5" fill="currentColor" stroke="none"/>
       </g>
     `,
     hotspots: [
-      {
-        id: 'crown', num: '01', x: 37, y: 45,
-        title: 'DWR Ripstop Shell Crown',
-        material: '115 GSM Nylon Micro-Ripstop',
-        tolerance: 'Total Cap Mass ~48g',
-        detail: 'High-tenacity filament nylon treated with C0 PFC-free water repellency; sheds light rain while drying rapidly post-run.'
-      },
-      {
-        id: 'visor', num: '02', x: 24, y: 74,
-        title: 'Crushable Flexible Visor',
-        material: '1.8mm Soft EVA-PE Laminate',
-        tolerance: '66mm · Pocket Packable',
-        detail: 'Ultra-supple flexible visor folds cleanly into a running vest or pack without snapping or retaining permanent crease lines.'
-      },
-      {
-        id: 'sweatband', num: '03', x: 47, y: 67,
-        title: 'CoolDry Micro-Mesh Band',
-        material: '140 GSM Wicking Poly',
-        tolerance: 'Antimicrobial Treated',
-        detail: 'Hydrophobic wicking sweatband pulls moisture laterally away from the brow line without absorbing water weight.'
-      },
-      {
-        id: 'seams', num: '04', x: 46, y: 44,
-        title: 'Low-Bulk Bound Seams',
-        material: '12mm Ultralight Mesh Tape',
-        tolerance: 'Chafe-Free Flat Interior',
-        detail: 'Featherweight breathable tricot seam tape replaces heavy cotton twill to eliminate forehead friction under sweat.'
-      },
-      {
-        id: 'eyelets', num: '05', x: 56, y: 52,
-        title: 'Laser-Cut Micro Perforation',
-        material: '1.5mm Sealed Holes',
-        tolerance: 'Zero-Fray Thermal Edge',
-        detail: 'Precision laser-perforated side and rear panels maximize cross-flow ventilation while sealing nylon yarns against fraying.'
-      },
-      {
-        id: 'closure', num: '06', x: 73, y: 64,
-        title: 'Micro-Webbing & Cord Lock',
-        material: '15mm Webbing / Toggle',
-        tolerance: 'One-Handed Mid-Run Adjust',
-        detail: 'Minimalist shock-cord or 15mm slim webbing closure with micro-toggle tensioner and reflective pull tab.'
-      }
+      { id: 'crown', num: '01', x: 37, y: 45, title: 'DWR Ripstop Shell Crown', material: '115 GSM Nylon Micro-Ripstop', tolerance: 'Total Cap Mass ~48g', detail: 'High-tenacity filament nylon treated with C0 PFC-free water repellency; sheds light rain while drying rapidly post-run.' },
+      { id: 'visor', num: '02', x: 24, y: 74, title: 'Crushable Flexible Visor', material: '1.8mm Soft EVA-PE Laminate', tolerance: '66mm · Pocket Packable', detail: 'Ultra-supple flexible visor folds cleanly into a running vest or pack without snapping or retaining permanent crease lines.' },
+      { id: 'sweatband', num: '03', x: 47, y: 67, title: 'CoolDry Micro-Mesh Band', material: '140 GSM Wicking Poly', tolerance: 'Antimicrobial Treated', detail: 'Hydrophobic wicking sweatband pulls moisture laterally away from the brow line without absorbing water weight.' },
+      { id: 'seams', num: '04', x: 46, y: 44, title: 'Low-Bulk Bound Seams', material: '12mm Ultralight Mesh Tape', tolerance: 'Chafe-Free Flat Interior', detail: 'Featherweight breathable tricot seam tape replaces heavy cotton twill to eliminate forehead friction under sweat.' },
+      { id: 'eyelets', num: '05', x: 56, y: 52, title: 'Laser-Cut Micro Perforation', material: '1.5mm Sealed Holes', tolerance: 'Zero-Fray Thermal Edge', detail: 'Precision laser-perforated side and rear panels maximize cross-flow ventilation while sealing nylon yarns against fraying.' },
+      { id: 'closure', num: '06', x: 73, y: 64, title: 'Micro-Webbing & Cord Lock', material: '15mm Webbing / Toggle', tolerance: 'One-Handed Mid-Run Adjust', detail: 'Minimalist shock-cord or 15mm slim webbing closure with micro-toggle tensioner and reflective pull tab.' }
     ]
   }
 };
@@ -505,8 +293,21 @@ const BUILDER_DATA = {
 };
 
 /* ==========================================================================
-   Utilities
+   Utilities & Feedback
    ========================================================================== */
+
+let toastTimer = null;
+
+function showToast(message) {
+  const toast = document.getElementById('app-toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 2600);
+}
 
 function copyText(text) {
   if (navigator.clipboard && window.isSecureContext) {
@@ -532,7 +333,174 @@ function copyText(text) {
 }
 
 /* ==========================================================================
-   1. Theme Polarity Switcher
+   1. Ambient Studio Canvas (Subtle Floating Silver Thread Particles)
+   ========================================================================== */
+
+function initAmbientCanvas() {
+  const canvas = document.getElementById('hero-ambient-canvas');
+  if (!canvas) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let rafId = null;
+  let isVisible = true;
+  const mouse = { x: -1000, y: -1000 };
+
+  const particles = Array.from({ length: 42 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    vx: (Math.random() - 0.5) * 0.00025,
+    vy: (Math.random() - 0.5) * 0.00025,
+    r: Math.random() * 1.3 + 0.5,
+    alpha: Math.random() * 0.32 + 0.12
+  }));
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width;
+    height = rect.height;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function frame() {
+    if (!isVisible) return;
+    ctx.clearRect(0, 0, width, height);
+
+    const isChalk = document.documentElement.getAttribute('data-theme') === 'chalk';
+    const baseRgb = isChalk ? '15, 15, 18' : '245, 245, 243';
+
+    for (let i = 0; i < particles.length; i += 1) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = 1;
+      if (p.x > 1) p.x = 0;
+      if (p.y < 0) p.y = 1;
+      if (p.y > 1) p.y = 0;
+
+      const px = p.x * width;
+      const py = p.y * height;
+
+      const dx = mouse.x - px;
+      const dy = mouse.y - py;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 140 && dist > 1) {
+        ctx.strokeStyle = `rgba(${baseRgb}, ${(1 - dist / 140) * 0.16})`;
+        ctx.lineWidth = 0.75;
+        ctx.beginPath();
+        ctx.moveTo(px, py);
+        ctx.lineTo(mouse.x, mouse.y);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = `rgba(${baseRgb}, ${p.alpha})`;
+      ctx.beginPath();
+      ctx.arc(px, py, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    rafId = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', resize);
+  canvas.parentElement.addEventListener('pointermove', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+  canvas.parentElement.addEventListener('pointerleave', () => {
+    mouse.x = -1000;
+    mouse.y = -1000;
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      isVisible = entries[0].isIntersecting;
+      if (isVisible && !rafId) {
+        rafId = requestAnimationFrame(frame);
+      } else if (!isVisible && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    });
+    observer.observe(canvas);
+  }
+
+  resize();
+  rafId = requestAnimationFrame(frame);
+}
+
+/* ==========================================================================
+   2. Spotlight Card Glow & Hero 3D Perspective Tilt
+   ========================================================================== */
+
+function initSpotlightAndTilt() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.querySelectorAll('.spotlight-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  const tiltCard = document.getElementById('hero-tilt-card');
+  if (tiltCard && window.matchMedia('(hover: hover)').matches) {
+    tiltCard.addEventListener('pointermove', (e) => {
+      const rect = tiltCard.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      const rx = (-ny * 4.5).toFixed(2);
+      const ry = (nx * 4.5).toFixed(2);
+      tiltCard.style.transform = `perspective(1100px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+    tiltCard.addEventListener('pointerleave', () => {
+      tiltCard.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
+    });
+  }
+}
+
+/* ==========================================================================
+   3. Scroll Reveal Choreography
+   ========================================================================== */
+
+function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    els.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  document.documentElement.classList.add('js-ready');
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const delay = Number(entry.target.dataset.revealDelay || 0);
+        setTimeout(() => {
+          entry.target.classList.add('is-visible');
+        }, delay);
+        obs.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+  );
+
+  els.forEach((el) => observer.observe(el));
+}
+
+/* ==========================================================================
+   4. Theme Polarity Switcher (Obsidian / Chalk)
    ========================================================================== */
 
 function initTheme() {
@@ -541,13 +509,13 @@ function initTheme() {
   const labelEl = document.getElementById('theme-label');
 
   function applyTheme(theme) {
-    const next = theme === 'obsidian' ? 'obsidian' : 'paper';
+    const next = theme === 'chalk' ? 'chalk' : 'obsidian';
     html.setAttribute('data-theme', next);
     if (labelEl) {
       labelEl.textContent = next.toUpperCase();
     }
     if (toggleBtn) {
-      toggleBtn.setAttribute('aria-pressed', String(next === 'obsidian'));
+      toggleBtn.setAttribute('aria-pressed', String(next === 'chalk'));
     }
   }
 
@@ -557,24 +525,25 @@ function initTheme() {
   } catch {
     saved = null;
   }
-  applyTheme(saved || 'paper');
+  applyTheme(saved || 'obsidian');
 
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
-      const current = html.getAttribute('data-theme') === 'obsidian' ? 'obsidian' : 'paper';
-      const next = current === 'obsidian' ? 'paper' : 'obsidian';
+      const current = html.getAttribute('data-theme') === 'chalk' ? 'chalk' : 'obsidian';
+      const next = current === 'chalk' ? 'obsidian' : 'chalk';
       applyTheme(next);
       try {
         localStorage.setItem(CONFIG.themeStorageKey, next);
       } catch {
-        // Storage blocked; polarity remains active for session.
+        // Ignore storage restriction
       }
+      showToast(`Polarity switched to ${next.toUpperCase()}`);
     });
   }
 }
 
 /* ==========================================================================
-   2. Mobile Navigation Drawer
+   5. Mobile Navigation Drawer
    ========================================================================== */
 
 function initMobileMenu() {
@@ -604,46 +573,78 @@ function initMobileMenu() {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 980 && !drawer.hidden) {
+    if (window.innerWidth >= 1020 && !drawer.hidden) {
       setDrawerOpen(false);
     }
   });
 }
 
 /* ==========================================================================
-   3. Hero Interactive CAD Blueprint Switcher
+   6. Hero Studio Stage Switcher (Studio Photo / CAD Overlay / Lamination)
    ========================================================================== */
 
-function initHeroCAD() {
-  const tabs = document.querySelectorAll('[data-cad-mode]');
+function initHeroStage() {
+  const tabs = document.querySelectorAll('[data-stage-mode]');
+  const viewport = document.getElementById('showcase-viewport');
   const layer = document.getElementById('hero-cad-layer');
-  const titleEl = document.getElementById('hero-cad-title');
-  if (!tabs.length || !layer || !titleEl) return;
+  const titleEl = document.getElementById('hero-stage-title');
+  if (!tabs.length || !viewport || !layer || !titleEl) return;
 
   function setMode(mode) {
-    const spec = HERO_CAD_MODES[mode];
+    const spec = STAGE_MODES[mode];
     if (!spec) return;
+
+    viewport.classList.remove('mode-photo', 'mode-overlay', 'mode-section');
+    viewport.classList.add(`mode-${mode}`);
     titleEl.textContent = spec.title;
     layer.innerHTML = spec.svg;
 
     tabs.forEach((tab) => {
-      const active = tab.getAttribute('data-cad-mode') === mode;
+      const active = tab.getAttribute('data-stage-mode') === mode;
       tab.classList.toggle('is-active', active);
       tab.setAttribute('aria-selected', String(active));
     });
   }
 
   tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      setMode(tab.getAttribute('data-cad-mode'));
-    });
+    tab.addEventListener('click', () => setMode(tab.getAttribute('data-stage-mode')));
   });
 
-  setMode('elevation');
+  setMode('photo');
 }
 
 /* ==========================================================================
-   4. Silhouette Architecture & Interactive Anatomy Inspector
+   7. Monochrome Tonal Dye-Lot Simulator
+   ========================================================================== */
+
+function initTonalSimulator() {
+  const btns = document.querySelectorAll('[data-finish]');
+  const img = document.getElementById('finish-preview-img');
+  const codeEl = document.getElementById('finish-code');
+  const nameEl = document.getElementById('finish-name');
+  const specEl = document.getElementById('finish-spec');
+  const descEl = document.getElementById('finish-desc');
+
+  if (!btns.length || !img || !codeEl || !nameEl) return;
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.finish;
+      const tone = TONAL_FINISHES[key];
+      if (!tone) return;
+
+      btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      img.style.filter = tone.filter;
+      codeEl.textContent = tone.code;
+      nameEl.textContent = tone.name;
+      specEl.textContent = tone.spec;
+      descEl.textContent = tone.desc;
+    });
+  });
+}
+
+/* ==========================================================================
+   8. Silhouette Architecture & Interactive Anatomy Inspector
    ========================================================================== */
 
 function initSilhouetteInspector() {
@@ -719,7 +720,7 @@ function initSilhouetteInspector() {
         </pattern>
         <pattern id="sil-grid-lg" width="75" height="75" patternUnits="userSpaceOnUse">
           <rect width="75" height="75" fill="url(#sil-grid-sm)"/>
-          <path d="M 75 0 L 0 0 0 75" fill="none" stroke="currentColor" stroke-opacity="0.13" stroke-width="1"/>
+          <path d="M 75 0 L 0 0 0 75" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="1"/>
         </pattern>
       </defs>
       <rect width="600" height="380" fill="url(#sil-grid-lg)"/>
@@ -764,16 +765,14 @@ function initSilhouetteInspector() {
   }
 
   silTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      renderSilhouette(tab.dataset.silhouette);
-    });
+    tab.addEventListener('click', () => renderSilhouette(tab.dataset.silhouette));
   });
 
   renderSilhouette('six-panel-pro');
 }
 
 /* ==========================================================================
-   5. Material & Trim Matrix Filtering
+   9. Material & Trim Matrix Filtering
    ========================================================================== */
 
 function initMaterialFilter() {
@@ -784,23 +783,20 @@ function initMaterialFilter() {
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const filter = btn.dataset.filter;
-
       buttons.forEach((b) => {
         const active = b === btn;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', String(active));
       });
-
       cards.forEach((card) => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        card.hidden = !match;
+        card.hidden = !(filter === 'all' || card.dataset.category === filter);
       });
     });
   });
 }
 
 /* ==========================================================================
-   6. Interactive OEM Spec Builder
+   10. Interactive OEM Spec Builder
    ========================================================================== */
 
 function initSpecBuilder() {
@@ -880,8 +876,7 @@ function initSpecBuilder() {
     qtyDisplay.textContent = `${b.qty.toLocaleString('en-US')} PCS`;
 
     presetBtns.forEach((btn) => {
-      const active = Number(btn.dataset.qty) === b.qty;
-      btn.classList.toggle('is-active', active);
+      btn.classList.toggle('is-active', Number(btn.dataset.qty) === b.qty);
     });
 
     dsTitle.textContent = b.silLabel;
@@ -939,14 +934,12 @@ function initSpecBuilder() {
         rfqForm.hidden = false;
       }
       if (rfqQty) rfqQty.value = String(b.qty);
-      if (rfqSpec) {
-        rfqSpec.value = buildPlainBrief();
-      }
-      feedbackEl.textContent = 'Specification loaded into RFQ Dispatch form below.';
+      if (rfqSpec) rfqSpec.value = buildPlainBrief();
+
+      feedbackEl.textContent = 'Specification loaded into RFQ Dispatch form.';
+      showToast('Tech pack loaded into RFQ form');
       const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-      }
+      if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
     });
   }
 
@@ -955,6 +948,7 @@ function initSpecBuilder() {
       copyText(buildPlainBrief())
         .then(() => {
           feedbackEl.textContent = 'Preliminary tech pack copied to clipboard.';
+          showToast('Tech pack copied to clipboard');
         })
         .catch(() => {
           feedbackEl.textContent = 'Clipboard unavailable — use Print Sheet or Load into RFQ.';
@@ -970,7 +964,7 @@ function initSpecBuilder() {
 }
 
 /* ==========================================================================
-   7. Production RFQ Compiler & Validation
+   11. Production RFQ Compiler & Validation
    ========================================================================== */
 
 function initRfqForm() {
@@ -1008,25 +1002,21 @@ function initRfqForm() {
   function validate() {
     let firstInvalid = null;
 
-    const nameVal = nameInput.value.trim();
-    if (nameVal.length < 2) {
+    if (nameInput.value.trim().length < 2) {
       setError(nameInput, 'err-name', 'Enter your full name.');
       firstInvalid = firstInvalid || nameInput;
     } else {
       setError(nameInput, 'err-name', '');
     }
 
-    const compVal = companyInput.value.trim();
-    if (compVal.length < 2) {
+    if (companyInput.value.trim().length < 2) {
       setError(companyInput, 'err-company', 'Enter your company or brand name.');
       firstInvalid = firstInvalid || companyInput;
     } else {
       setError(companyInput, 'err-company', '');
     }
 
-    const emailVal = emailInput.value.trim();
-    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal);
-    if (!emailOk) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailInput.value.trim())) {
       setError(emailInput, 'err-email', 'Enter a valid business email address.');
       firstInvalid = firstInvalid || emailInput;
     } else {
@@ -1041,8 +1031,7 @@ function initRfqForm() {
       setError(qtyInput, 'err-qty', '');
     }
 
-    const specVal = specInput.value.trim();
-    if (specVal.length < 15) {
+    if (specInput.value.trim().length < 15) {
       setError(specInput, 'err-spec', 'Provide at least 15 characters describing cap specs or requirements.');
       firstInvalid = firstInvalid || specInput;
     } else {
@@ -1093,6 +1082,7 @@ function initRfqForm() {
 
     form.hidden = true;
     resultBox.hidden = false;
+    showToast(`Compiled ${compiledRef}`);
   });
 
   if (downloadBtn) {
@@ -1106,18 +1096,13 @@ function initRfqForm() {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
+      showToast('RFQ dossier downloaded');
     });
   }
 
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
-      copyText(compiledDossier).then(() => {
-        const orig = copyBtn.textContent;
-        copyBtn.textContent = 'Copied ✓';
-        setTimeout(() => {
-          copyBtn.textContent = orig;
-        }, 1800);
-      });
+      copyText(compiledDossier).then(() => showToast('RFQ dossier copied to clipboard'));
     });
   }
 
@@ -1131,7 +1116,7 @@ function initRfqForm() {
 }
 
 /* ==========================================================================
-   8. Secondary Page Utilities & Boot
+   12. Secondary Page & Boot
    ========================================================================== */
 
 function initIncorporationPage() {
@@ -1143,12 +1128,15 @@ function initIncorporationPage() {
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initScrollReveal();
+  initAmbientCanvas();
+  initSpotlightAndTilt();
   initMobileMenu();
-  initHeroCAD();
+  initHeroStage();
+  initTonalSimulator();
   initSilhouetteInspector();
   initMaterialFilter();
   initSpecBuilder();
   initRfqForm();
   initIncorporationPage();
 });
-
